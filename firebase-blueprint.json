@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "BreakSession": {
+      "title": "Break Session",
+      "description": "A single break interval with start and end times.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user." },
+        "startTime": { "type": "string", "format": "date-time", "description": "When the break started (ISO string)." },
+        "endTime": { "type": "string", "format": "date-time", "description": "When the break ended (ISO string)." },
+        "durationMs": { "type": "number", "description": "Duration of the break in milliseconds." },
+        "date": { "type": "string", "description": "The date of the break (YYYY-MM-DD) for grouping." }
+      },
+      "required": ["userId", "startTime", "date"]
+    },
+    "UserStats": {
+      "title": "User Stats",
+      "description": "Daily cumulative break time for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "totalDurationMs": { "type": "number" },
+        "remainingMs": { "type": "number" }
+      },
+      "required": ["userId", "date", "totalDurationMs"]
+    }
+  },
+  "firestore": {
+    "/breaks/{breakId}": {
+      "schema": "BreakSession",
+      "description": "Collection of all break sessions."
+    },
+    "/stats/{statId}": {
+      "schema": "UserStats",
+      "description": "Daily statistics for each user."
+    }
+  }
+}

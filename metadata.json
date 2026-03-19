@@ -1,0 +1,5 @@
+{
+  "name": "Break Tracker IST",
+  "description": "Track your 30-minute daily break limit with real-time IST clock and persistent storage.",
+  "requestFramePermissions": []
+}
